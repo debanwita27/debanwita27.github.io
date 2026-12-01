@@ -85,8 +85,8 @@ disableKinds = ["taxonomy", "term"]
   employerURL = "https://headout.com"
 # Cookieless analytics, loaded only in production builds once websiteId is real (partials/telemetry.html).
 [params.umami]
-  websiteId = "UMAMI-WEBSITE-ID-PLACEHOLDER"   # TODO paste real id
-  src = "https://cloud.umami.is/script.js"   # TODO replace with the script URL from the Umami snippet (EU region may differ)
+  websiteId = "2cad2555-d942-4213-8c98-78b527c29323"
+  src = "https://cloud.umami.is/script.js"
   domains = "debanwita.me" # the script only reports on these hosts
 
 [[params.socialIcons]]
