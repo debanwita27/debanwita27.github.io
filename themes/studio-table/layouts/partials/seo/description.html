@@ -1,0 +1,5 @@
+{{- /* Front matter `description`; the home page then falls back to the site description, other
+       pages to their summary as plain text (~155 chars), and finally to the site description. */ -}}
+{{- $d := .Description }}
+{{- if and (not $d) (not .IsHome) }}{{ with .Summary }}{{ $d = . | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 155 }}{{ end }}{{ end }}
+{{- return ($d | default site.Params.description) -}}

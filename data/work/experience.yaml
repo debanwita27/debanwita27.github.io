@@ -1,0 +1,36 @@
+# Experience, oldest first. On wide screens each step is a paper flag on the wood ruler; on phones
+# the flags become a vertical list.
+#   mark:    the label on the ruler
+#   x:       where the flag stands on the ruler, in % (0-100)
+#   confirm: true shows a handwritten "confirm" until the step is checked
+#   now:     true for the current role (the rose sticky)
+items:
+  - mark: school
+    title: Quizzer and debater
+    where: school
+    note: Quizzing and debating, all through school.
+    x: 8
+  - mark: b.tech
+    title: B.Tech, Computer Science
+    where: university
+    note: Computer science and engineering.
+    x: 29
+    confirm: true # TODO confirm years
+  - mark: "2023"
+    title: Intern
+    where: Headout
+    note: Moved to Bangalore for it.
+    x: 51
+  - mark: DE
+    title: Design Engineer
+    where: Headout
+    note: Is there a step here?
+    x: 71
+    confirm: true # TODO confirm: date, and whether this step exists
+  - mark: now
+    title: Design Engineer 2
+    where: Headout
+    note: Design systems, product UI and AI tools.
+    x: 89
+    confirm: true # TODO confirm start date
+    now: true

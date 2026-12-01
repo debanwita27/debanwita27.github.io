@@ -1,7 +1,7 @@
 title = "Debanwita Mahato"
 baseURL = 'https://debanwita.me/'
 languageCode = 'en-us'
-theme = "hugo-blog-awesome"
+theme = "studio-table"
 
 # To enable Google Analytics 4 (gtag.js) provide G-MEASUREMENT_ID below.
 # To disable  Google Analytics, simply leave the field empty or remove the next line
@@ -11,6 +11,29 @@ googleAnalytics = '' # G-MEASUREMENT_ID
 # Enable emojis globally
 enableEmoji = true
 
+# .Lastmod comes from each file's last commit (CI checks out full history for this).
+enableGitInfo = true
+# robots.txt from the theme's layouts/robots.txt: allow all, point at the sitemap.
+enableRobotsTXT = true
+
+# No tag pages: tags in front matter only drive the in-page filter on /posts/ (?tag=<name>).
+# /posts/ is the blog index for posts and logs together (?show=logs); /logs/ redirects there.
+disableKinds = ["taxonomy", "term"]
+
+# :slugorfilename uses front matter `slug`, else the file (or bundle folder) name.
+[permalinks]
+  posts = "/:section/:slugorfilename/"
+  logs = "/:section/:slugorfilename/"
+
+# "more from the desk" under posts and logs: related by shared tags, newer posts included.
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+
 # set markup.highlight.noClasses=false to enable code highlight
 [markup]
   [markup.highlight]
@@ -19,33 +42,35 @@ enableEmoji = true
     unsafe = true
 
 [menu]
-  [[menu.main]] 
-    # The page reference (pageRef) is useful for menu highlighting
-    # When pageRef is set, setting `url` is optional; it will be used as a fallback if the page is not found.
+  # About lives on the home page, so it has no menu entry of its own.
+  # params.sections: the entry also counts as current on every page in these sections.
+  [[menu.main]]
     pageRef="/"
-    name = 'Home'
+    name = 'home'
     url = '/'
     weight = 10
   [[menu.main]]
-    pageRef="posts"
-    name = 'Posts'
-    url = '/posts/'
+    pageRef="work"
+    name = 'work'
+    url = '/work/'
     weight = 20
+    [menu.main.params]
+      sections = ["work"]
   [[menu.main]]
-    pageRef="about"
-    name = 'About'
-    url = '/about/'
+    pageRef="posts"
+    name = 'blog'
+    url = '/posts/'
     weight = 30
-    [[menu.main]]
-    pageRef="logs"
-    name = 'Logs'
-    url = '/logs/'
-    weight = 40
+    [menu.main.params]
+      sections = ["posts", "logs"]
 
 [params]
   sitename = "Debanwita Mahato"
   defaultColor = "dark" # set default color mode: dark or light
-  description = "Minimal Hugo blog theme with light and dark mode support"
+  description = "Debanwita Mahato: design engineer, painter, reader. Posts, logs and a few projects."
+  themeSwitcher = "pill" # studio-table header switcher: "pill" or "pour"
+  genericTags = ["post", "log"] # tags that only name a section; never shown as chips or filter tabs
+  resume = "https://drive.google.com/file/d/1smgGhZna8SLpgL-3eDnq7j3EA1eiTI2H/view?usp=sharing"
 
 [params.author]
   avatar = "avatar.jpg" # put the file in assets folder; also ensure that image has same height and width
@@ -53,18 +78,33 @@ enableEmoji = true
   intro = "Debanwita Mahato"
   name = "Debanwita Mahato"
   description = "CS grad trying to get a foothold in UI/UX Design and Web Development. I dabble in generative coding for the kicks."
+  firstName = "Debanwita"
+  role = "Design Engineer 2"
+  jobTitle = "Design Engineer" # public role line: home <title>, the site OG card and Person JSON-LD
+  employer = "Headout"
+  employerURL = "https://headout.com"
+# Cookieless analytics, loaded only in production builds once websiteId is real (partials/telemetry.html).
+[params.umami]
+  websiteId = "2cad2555-d942-4213-8c98-78b527c29323"
+  src = "https://cloud.umami.is/script.js"
+  domains = "debanwita.me" # the script only reports on these hosts
+
 [[params.socialIcons]]
 name = "github"
+label = "github / debanwita27"
 url = "https://github.com/debanwita27"
 
 [[params.socialIcons]]
 name = "linkedin"
-url = "http://www.linkedin.com/in/debanwita-mahato-8779431b8/"
+label = "linkedin"
+url = "https://www.linkedin.com/in/debanwita-mahato-8779431b8/"
 
 [[params.socialIcons]]
 name = "leetcode"
+label = "leetcode"
 url = "https://www.leetcode.com/dm2711/"
 
 [[params.socialIcons]]
 name = "email"
+label = "email"
 url = "mailto:debanwita27@gmail.com"

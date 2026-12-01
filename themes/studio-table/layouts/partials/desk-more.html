@@ -1,0 +1,22 @@
+{{- /* "more from the desk": up to three posts or logs sharing a tag with this one (site related
+       config: tags), topped up with the newest in the same section. Never the page itself, and
+       nothing partials/seo/noindex.html hides (drafts, samples). Renders nothing with no candidates. */ -}}
+{{- $picks := slice }}
+{{- $seen := slice .RelPermalink }}
+{{- range slice (site.RegularPages.Related .) (where site.RegularPages "Section" .Section).ByDate.Reverse }}
+  {{- range . }}
+    {{- if and (lt (len $picks) 3) (in (slice "posts" "logs") .Section) (not (in $seen .RelPermalink)) (not (partial "seo/noindex.html" .)) }}
+      {{- $picks = $picks | append (slice .) }}{{ $seen = $seen | append .RelPermalink }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with $picks }}
+<aside class="desk-more" aria-labelledby="desk-more-h">
+  <h2 class="desk-more-h" id="desk-more-h">more from the desk</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><span class="mono">{{ cond (eq .Section "logs") "log" "post" }}{{ with .Date }}{{ if not .IsZero }} · <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 Jan 2006" }}</time>{{ end }}{{ end }}</span></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}

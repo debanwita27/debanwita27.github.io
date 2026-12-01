@@ -1,0 +1,19 @@
+{{- /* /logs/ has no page of its own: logs are listed on the blog index under ?show=logs.
+       GitHub Pages has no server redirects, so this is a standalone stub (no baseof): a canonical
+       link and meta refresh for crawlers and no-JS readers, location.replace for everyone else
+       (keeps /logs/ out of the back history), and a plain link if both are blocked. */ -}}
+{{- $to := "posts/?show=logs" | relURL -}}
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "en" }}">
+<head>
+<meta charset="utf-8">
+<title>Logs · {{ site.Title }}</title>
+<link rel="canonical" href="{{ "posts/" | absURL }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ $to }}">
+<script>location.replace({{ $to }});</script>
+</head>
+<body>
+<p>Logs live on the blog now: <a href="{{ $to }}">{{ $to }}</a>.</p>
+</body>
+</html>

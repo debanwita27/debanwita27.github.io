@@ -32,7 +32,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.111.2
+      HUGO_VERSION: 0.115.4
     steps:
       - name: Install Hugo CLI
         run: |
@@ -59,7 +59,18 @@ jobs:
           hugo \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"          
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # Hugo 0.115 writes every intermediate step of the OG-card image pipeline to public/;
+      # only the final cards are referenced, so drop the rest before publishing.
+      - name: Remove unreferenced OG images
+        run: |
+          shopt -s nullglob
+          for f in public/og/*.png; do
+            name="$(basename "$f")"
+            if ! grep -rqF --include='*.html' --include='*.xml' "$name" public; then
+              rm "$f"
+            fi
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

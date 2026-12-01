@@ -1,0 +1,262 @@
+{{ define "main" }}
+{{- /* The Work page. Intro copy, section titles and the sign-off come from content/work/_index.md;
+       every section's items come from data/work/*.yaml. Case studies are pages in content/work/<slug>/
+       and use the single post article. Anything still to confirm is marked on the page in Caveat. */ -}}
+{{- $d := site.Data.work }}
+{{- $s := .Params.sections | default dict }}
+{{- $rot := site.Data.tapes.rotation }}
+{{- $arrow := `<svg aria-hidden="true"><use href="#s-arrow"/></svg>` | safeHTML }}
+{{- $int := `<span class="int">internal</span>` | safeHTML }}
+{{- $cf := `<em class="cf">confirm</em>` | safeHTML }}
+<div class="page work-page" id="top">
+{{ partial "header.html" . }}
+<main class="work">
+  <section class="wrap wk-intro" aria-labelledby="work-h">
+    <div class="in-b">
+      <div>
+        <h1 class="display in-title" id="work-h">{{ .Title }}</h1>
+        {{ with .Params.lede }}<p class="in-lede">{{ . }}</p>{{ end }}
+        {{- with .Params.links }}
+        <ul class="washi" aria-label="Links">
+          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with .Params.currently }}
+        {{- /* js/work.js rolls through the items; without it, or under reduced motion, the first stays. */}}
+        <p class="tick paper paper2"><span class="dot" aria-hidden="true"></span><span class="mono">currently</span><span class="roll">
+          {{- range $i, $t := . }}<span{{ if $i }} aria-hidden="true"{{ else }} class="on"{{ end }}>{{ $t }}</span>{{ end -}}
+        </span></p>
+        {{- end }}
+      </div>
+      {{ with .Params.note }}<p class="mnote">{{ . }}<svg aria-hidden="true"><use href="#s-arrow"/></svg></p>{{ end }}
+    </div>
+  </section>
+
+  <div class="wk-body">
+    {{- /* ---------------- selected work: editorial rows ---------------- */}}
+    {{- with $d.selected }}
+    {{- $h := $s.selected | default (dict "num" "01" "title" "Selected work") }}
+    <section class="wrap wk-sec" aria-labelledby="sw-h">
+      {{ partial "work/slab.html" (dict "id" "sw-h" "s" $h) }}
+      <ul class="sw-c paper">
+        {{- range $i, $w := .items }}
+        {{- $num := printf "%02d" (add $i 1) }}
+        {{- if $w.pick }}
+        <li class="row pick">
+          <div class="cov">{{ partial "work/ph.html" (dict "label" "your pick") }}</div>
+          <div><span class="num" aria-hidden="true">{{ $num }}</span><h3 class="wk-t">Your pick goes here</h3><p class="wk-o">A fourth case study. Same row, same link to the long version.</p></div>
+        </li>
+        {{- else }}
+        {{- $page := false }}{{ with $w.slug }}{{ $page = site.GetPage (printf "/work/%s" .) }}{{ end }}
+        <li class="row">
+          <div class="cov">{{ partial "tape.html" (dict "name" (index $rot (mod (mul $i 3) (len $rot))) "pos" (cond (modBool $i 2) "corner-left" "corner-right")) }}{{ partial "work/ph.html" (dict "label" ($w.cover | default "cover")) }}</div>
+          <div>
+            <div class="hd"><span class="num" aria-hidden="true">{{ $num }}</span>{{ if $w.internal }}{{ $int }}{{ end }}</div>
+            <h3 class="wk-t">{{ $w.name }}</h3>
+            <p class="wk-o">{{ $w.outcome }}</p>
+            {{ with $w.did }}<p class="did">{{ . }}</p>{{ end }}
+            <p class="mono wk-meta">{{ $w.role }} · {{ $w.year }}{{ if $w.confirm }} {{ $cf }}{{ end }}</p>
+            <div class="wk-foot">
+              {{ with $w.tags }}<p class="chips">{{ range . }}{{ partial "work/chip.html" . }}{{ end }}</p>{{ end }}
+              {{- if $page }}
+              <a class="more" href="{{ $page.RelPermalink }}"{{ partial "telemetry/work-link.html" (dict "item" $w.name "url" $page.RelPermalink "kind" "case-study") }}>read the case study<span class="sr-only">: {{ $w.name }}</span> {{ $arrow }}</a>
+              {{- else }}
+              <span class="soon">case study soon</span>
+              {{- end }}
+            </div>
+          </div>
+        </li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- /* ---------------- working with AI: the product-os pipeline + taped cards ---------------- */}}
+    {{- with $d.ai }}
+    {{- $h := $s.ai | default (dict "num" "02" "title" "Working with AI") }}
+    {{- $l := .lead }}
+    <section class="wrap wk-sec" aria-labelledby="ai-h">
+      {{ partial "work/slab.html" (dict "id" "ai-h" "s" $h) }}
+      <div class="pl paper">
+        <div class="pl-h">
+          <div><span class="mono pl-k">{{ $l.label }}</span> {{ if $l.internal }}{{ $int }}{{ end }}<h3>{{ $l.name }}</h3><p class="bl">{{ $l.blurb }}</p></div>
+          <div class="stamp" role="img" aria-label="{{ $l.stat }} {{ $l.of }} {{ $l.stat_tail }}"><div><b>{{ $l.stat }}</b><small>{{ $l.of }}<br>{{ $l.stat_tail }}</small></div></div>
+        </div>
+        <div class="flow">
+          <svg class="loop" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><path class="arrow" d="M262 50C256 6 52 4 44 46" vector-effect="non-scaling-stroke"/><path class="arrow" d="M36 38L44 48L53 40" vector-effect="non-scaling-stroke"/></svg>
+          <span class="loop-l" aria-hidden="true">{{ $l.loop }}</span>
+          <ol class="flow-row" aria-label="How {{ $l.name }} works, looping back after a {{ $l.loop }}">
+            {{- range $i, $st := $l.steps }}
+            {{- if $i }}<li class="arr" aria-hidden="true"><svg><use href="#s-right"/></svg></li>{{ end }}
+            <li class="node n{{ add $i 1 }}"><b>{{ $st.name }}</b><small>{{ $st.what }}</small></li>
+            {{- end }}
+          </ol>
+          <p class="kb"><span class="kb-up" aria-hidden="true"><svg><use href="#s-up"/></svg><svg><use href="#s-up"/></svg><svg><use href="#s-up"/></svg></span>{{ $l.kb }} <small>· {{ $l.kb_note }}</small></p>
+        </div>
+      </div>
+      <ul class="pl-grid">
+        {{- range $i, $t := .tools }}
+        <li class="minic paper paper2">{{ partial "tape.html" (dict "index" (add $i 2)) }}
+          <h3>{{ $t.name }}{{ with $t.note }} <span class="cf">{{ . }}</span>{{ end }}</h3>
+          <p>{{ $t.blurb }}</p>
+          <div class="row2">{{ with $t.tag }}{{ partial "work/chip.html" . }}{{ end }}{{ with $t.link }}<a href="{{ . }}"{{ partial "telemetry/work-link.html" (dict "item" $t.name "url" .) }}>{{ replaceRE `^https?://` "" . }}</a>{{ else }}{{ if $t.internal }}{{ $int }}{{ end }}{{ end }}</div>
+        </li>
+        {{- end }}
+        {{- with .how }}
+        <li class="minic how">{{ partial "tape.html" (dict "index" 7) }}<h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- /* ---------------- experience: flags on the ruler, a list on phones ---------------- */}}
+    {{- with $d.experience }}
+    {{- $h := $s.experience | default (dict "num" "03" "title" "Experience") }}
+    {{- $hs := slice 30 96 40 104 36 }}{{ $rs := slice -1.5 1 -.8 1.4 -1 }}
+    <section class="wrap wk-sec" aria-labelledby="tl-h">
+      {{ partial "work/slab.html" (dict "id" "tl-h" "s" $h) }}
+      <div class="tl-a">
+        <ol class="tl-flags">
+          {{- range $i, $e := .items }}
+          <li class="flag{{ if $e.now }} now{{ end }}" style="--x:{{ $e.x }}%;--h:{{ index $hs (mod $i 5) }}px;--r:{{ index $rs (mod $i 5) }}deg">
+            <div class="card paper paper2"><h3>{{ $e.title }}</h3><span class="mono w">{{ $e.where }}{{ if $e.confirm }} <span class="cfm">confirm</span>{{ end }}</span>{{ $e.note }}</div>
+          </li>
+          {{- end }}
+        </ol>
+        <div class="ruler" aria-hidden="true"><div class="scale">{{ range .items }}<i style="left:{{ .x }}%"></i><span style="left:{{ .x }}%">{{ .mark }}</span>{{ end }}</div></div>
+      </div>
+    </section>
+    {{- end }}
+
+    {{- /* ---------------- hackathons and play: the scrapbook spread ---------------- */}}
+    {{- with $d.hackathons }}
+    {{- $h := $s.hackathons | default (dict "num" "04" "title" "Hackathons and play") }}
+    {{- $p := .headline }}
+    <section class="wrap wk-sec" aria-labelledby="hk-h">
+      {{ partial "work/slab.html" (dict "id" "hk-h" "s" $h) }}
+      <div class="hk-a">
+        <div class="spr paper">
+          <div>
+            <span class="mono pl-k">{{ $p.label }}</span> {{ if $p.internal }}{{ $int }}{{ end }}
+            <h3 class="tp-t">{{ $p.name }}</h3>
+            {{ with $p.kicker }}<span class="tp-k">{{ . }}</span>{{ end }}
+            <p class="tp-b">{{ $p.blurb }}</p>
+            {{ with $p.modes }}<ul class="hk-mode">{{ range . }}<li><b>{{ .name }}</b>{{ .what }}</li>{{ end }}</ul>{{ end }}
+            {{- with $p.story }}{{ with site.GetPage . }}
+            <a class="more" href="{{ .RelPermalink }}"{{ partial "telemetry/work-link.html" (dict "item" $p.name "url" .RelPermalink "kind" "case-study") }}>read the story<span class="sr-only">: {{ $p.name }}</span> {{ $arrow }}</a>
+            {{- end }}{{ else }}
+            <span class="soon">story soon</span>
+            {{- end }}
+          </div>
+          <ul class="pols">
+            {{- $tilts := slice -6 5 -3 4 }}
+            {{- range $i, $ph := $p.photos }}
+            <li><figure class="pol">{{ partial "tape.html" (dict "name" (index $rot (mod (mul $i 2) (len $rot))) "tilt" (index $tilts (mod $i 4))) }}
+              {{- with $ph.src }}<img src="{{ . | relURL }}" alt="{{ $ph.caption }}" loading="lazy">{{ else }}{{ partial "work/ph.html" (dict "label" "photo") }}{{ end -}}
+              <figcaption>{{ $ph.caption }}</figcaption></figure></li>
+            {{- end }}
+          </ul>
+        </div>
+        <ul class="others">
+          {{- range $i, $o := .others }}
+          <li class="oc paper paper2">{{ partial "tape.html" (dict "index" (add (mul $i 2) 1)) }}
+            <h3>{{ $o.name }}</h3>
+            <p>{{ $o.blurb }}{{ if $o.confirm }} {{ $cf }}{{ end }}</p>
+            <div class="ft">{{ with $o.tag }}{{ partial "work/chip.html" . }}{{ end }}{{ if $o.internal }}{{ $int }}{{ end }}</div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </section>
+    {{- end }}
+
+    {{- /* ---------------- side projects: index cards, the campfire, the older drawer ---------------- */}}
+    {{- with index $d "side-projects" }}
+    {{- $h := $s.side | default (dict "num" "05" "title" "Side projects") }}
+    {{- $rs := slice 1 -1.2 .8 -.6 1.2 }}
+    <section class="wrap wk-sec" aria-labelledby="sp-h">
+      {{ partial "work/slab.html" (dict "id" "sp-h" "s" $h) }}
+      <ul class="sp-a">
+        {{- with .featured }}
+        <li class="sp-card big" style="--r:-.6deg">
+          <h3>{{ .name }} <span class="pub">public</span></h3>
+          <div><p>{{ .blurb }}</p><div class="ft"><span class="pub">{{ .lang }}</span>{{ partial "work/gh.html" . }}</div></div>
+          {{- /* frame 0 of the fire, so it shows without JS; js/work.js animates it while on screen */}}
+          <div class="term" role="img" aria-label="A tiny ASCII campfire, animated"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>terminal-fun · campfire</span></div><pre data-fire aria-hidden="true"><span class="fire"><span class="fl">           ,.
+          ;*,
+         ,::,:;,
+        .::;^^*.
+        ;**^^^,  .,
+      .*^;:*^;,,;*,
+     ,**:.,^^*;**:
+</span><span class="lg">  \__/\__/\__/\__/\__/
+ ======================</span></span></pre></div>
+        </li>
+        {{- end }}
+        {{- range $i, $p := .items }}
+        <li class="sp-card" style="--r:{{ index $rs (mod $i 5) }}deg">
+          <h3>{{ $p.name }}</h3>
+          <p>{{ $p.blurb }}{{ if $p.confirm }} {{ $cf }}{{ end }}</p>
+          <div class="ft"><span class="pub">{{ $p.lang }}</span>{{ partial "work/gh.html" $p }}</div>
+        </li>
+        {{- end }}
+        {{- with .older }}
+        <li class="drawer paper paper2">{{ partial "tape.html" (dict "index" 3) }}
+          <h3 class="mono"><span>{{ .heading }}</span>{{ with .note }}<span>{{ . }}</span>{{ end }}</h3>
+          <ul>
+            {{- range .items }}
+            <li><span class="k">{{ .name }}</span><span>{{ .desc }} · <a href="{{ .url }}"{{ partial "telemetry/work-link.html" (dict "item" .name "url" .url) }}>github<span class="sr-only"> ({{ .name }})</span></a></span></li>
+            {{- end }}
+          </ul>
+          {{ with .more }}<p class="drawer-more"><a class="gh" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></p>{{ end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- /* ---------------- toolbox: washi labels in four groups ---------------- */}}
+    {{- with $d.toolbox }}
+    {{- $h := $s.toolbox | default (dict "num" "06" "title" "Toolbox") }}
+    <section class="wrap wk-sec" aria-labelledby="tb-h">
+      {{ partial "work/slab.html" (dict "id" "tb-h" "s" $h) }}
+      <div class="tb-b paper">
+        {{- $k := 0 }}{{ $tt := .tapes | default $rot }}
+        {{- range .groups }}
+        <div>
+          <h3 class="tb-grp">{{ .name }}</h3>
+          <ul class="washi">
+            {{- range .items }}
+            <li><span class="w tape--{{ index $tt (mod $k (len $tt)) }}">{{ index . 0 }}{{ with index . 1 }}<small>{{ . }}</small>{{ end }}</span></li>
+            {{- $k = add $k 1 }}
+            {{- end }}
+          </ul>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+    {{- /* ---------------- sign-off: the stitched panel with the napping cat ---------------- */}}
+    {{- with .Params.footer }}
+    <section class="wrap wk-foot-sec" aria-labelledby="hi-h">
+      <div class="stitch">
+        <span class="zz" aria-hidden="true"><span>z</span><span>z</span></span>
+        <span class="napcat" aria-hidden="true">{{ partial "sprite.html" (dict "name" "catNap" "px" 4) }}</span>
+        <h2 class="say" id="hi-h">{{ .title | default "say hi" }}</h2>
+        {{ with .email }}<p class="mail"><a href="mailto:{{ . }}" data-umami-event="outbound" data-umami-event-target="email">{{ . }}</a></p>{{ end }}
+        {{ with .text }}<p>{{ . }}</p>{{ end }}
+        {{- with .links }}
+        <ul class="washi" aria-label="Elsewhere">
+          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></li>{{ end }}
+        </ul>
+        {{- end }}
+        <div class="bottom"><span>{{ .colophon }}</span><span>back to <a href="#top">top</a></span></div>
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</main>
+
+</div>
+{{ end }}

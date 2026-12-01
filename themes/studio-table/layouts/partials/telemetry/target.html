@@ -1,0 +1,10 @@
+{{- /* The `target` prop of an outbound event, from a link's URL. */ -}}
+{{- $u := lower . }}
+{{- $t := "external" }}
+{{- if and site.Params.resume (eq $u (lower site.Params.resume)) }}{{ $t = "resume" }}
+{{- else if hasPrefix $u "mailto:" }}{{ $t = "email" }}
+{{- else if in $u "github.com" }}{{ $t = "github" }}
+{{- else if in $u "linkedin.com" }}{{ $t = "linkedin" }}
+{{- else if in $u "leetcode.com" }}{{ $t = "leetcode" }}
+{{- end }}
+{{- return $t -}}

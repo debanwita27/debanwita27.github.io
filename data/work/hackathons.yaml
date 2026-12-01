@@ -1,0 +1,32 @@
+# Hackathons and play: the headline project on a scrapbook spread with four photo slots, then
+# smaller cards. photos: one caption per polaroid; src (optional) is an image in static/ or an
+# absolute URL; without it the slot says "image here".
+headline:
+  label: headline
+  name: Teleportal
+  kicker: built at a Headout hackathon
+  internal: true
+  blurb: Turns the office screens into something to gather round. Wave to switch between three modes. Gesture control and Rive.
+  modes:
+    - {name: Atlas, what: a live globe of bookings}
+    - {name: Broadcast, what: news for the floor}
+    - {name: Celebrations, what: for wins and birthdays}
+  story: "" # TODO confirm: a page for "read the story"; empty shows "story soon"
+  photos: # TODO confirm: add src for each photo
+    - {caption: the team at Atlas}
+    - {caption: Celebrations going off}
+    - {caption: Broadcast on the big screen}
+    - {caption: demo night}
+others:
+  - name: office-navigation
+    blurb: Ask for a room in plain English and get indoor directions, with Gemini.
+    tag: {name: ai, tone: nude}
+    internal: true
+  - name: Scrounge
+    blurb: An AR treasure hunt. Find the marker, unlock the next clue.
+    tag: {name: ar, tone: terracotta}
+  - name: Hackout 2023
+    blurb: "Headout’s 2023 hackathon. What we built:"
+    confirm: true # TODO confirm what we built
+    tag: {name: hackathon, tone: sand}
+    internal: true

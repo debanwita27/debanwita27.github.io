@@ -1,0 +1,10 @@
+{{- /* One word per page family; picks the CSS/JS bundle. Single posts, single logs and case studies
+       (work pages) share the "post" bundle; the blog index at /posts/ is "index"; the Work section
+       page is "work"; the /logs/ list is a redirect stub with its own standalone layout. */ -}}
+{{- $kind := "stub" -}}
+{{- if .IsHome -}}{{ $kind = "home" -}}
+{{- else if and (in (slice "posts" "logs" "work") .Section) .IsPage -}}{{ $kind = "post" -}}
+{{- else if and (eq .Section "posts") .IsSection -}}{{ $kind = "index" -}}
+{{- else if and (eq .Section "work") .IsSection -}}{{ $kind = "work" -}}
+{{- end -}}
+{{- return $kind -}}

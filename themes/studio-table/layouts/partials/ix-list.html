@@ -1,0 +1,24 @@
+{{- /* One list on the blog index. Args: id, kind ("posts" | "logs"), pages, tagged (chips + data-tags).
+       Rows are h3: each list sits under its own h2 (Posts / Logs). */ -}}
+{{- $tagged := .tagged }}
+<ul class="ix-list" id="{{ .id }}">
+  {{- range .pages }}
+  {{- $tags := cond $tagged (partial "tags-of.html" .) slice }}
+  <li class="ix-item{{ if .Params.featured }} is-featured{{ end }}" data-tags="{{ delimit $tags " " }}">
+    <article>
+      <h3 class="ix-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}&#8288;<svg class="ix-go" aria-hidden="true"><use href="#s-arrow"/></svg></a></h3>
+      <p class="mono ix-meta">
+        {{- with .Date }}{{ if not .IsZero }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 Jan 2006" }}</time> · {{ end }}{{ end -}}
+        {{ .ReadingTime }} min read
+        {{- if .Draft }} · <span class="ix-draft">draft</span>{{ end -}}
+      </p>
+      {{- if .Params.featured }}{{ with .Description }}
+      <p class="ix-dek">{{ . }}</p>
+      {{- end }}{{ end }}
+      {{- with $tags }}
+      <p class="chips ix-chips">{{ range . }}{{ partial "tagchip.html" . }}{{ end }}</p>
+      {{- end }}
+    </article>
+  </li>
+  {{- end }}
+</ul>

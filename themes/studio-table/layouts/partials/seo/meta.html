@@ -1,0 +1,45 @@
+{{- /* Title, description, canonical, robots, Open Graph / Twitter cards and the feed link.
+       Filtered blog views (/posts/?tag=..., ?show=logs) share /posts/ as their canonical, which
+       .Permalink already is: query strings are never part of it. */ -}}
+{{- $title := partial "seo/title.html" . }}
+{{- $desc := partial "seo/description.html" . }}
+{{- $article := eq (partial "page-kind.html" .) "post" }}
+{{- $img := partial "seo/og-image.html" . }}
+{{- $dt := "2006-01-02T15:04:05Z07:00" }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if ne .Kind "404" }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- if partial "seo/noindex.html" . }}
+<meta name="robots" content="noindex">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond $article "article" "website" }}">
+<meta property="og:image" content="{{ $img.url }}">
+<meta property="og:image:width" content="{{ $img.width }}">
+<meta property="og:image:height" content="{{ $img.height }}">
+<meta property="og:image:alt" content="{{ $img.alt }}">
+{{- if $article }}
+{{- with .Date }}{{ if not .IsZero }}
+<meta property="article:published_time" content="{{ .Format $dt }}">
+{{- end }}{{ end }}
+{{- with .Lastmod }}{{ if not .IsZero }}
+<meta property="article:modified_time" content="{{ .Format $dt }}">
+{{- end }}{{ end }}
+{{- range partial "tags-of.html" . }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $img.url }}">
+<meta name="twitter:image:alt" content="{{ $img.alt }}">
+{{- /* the one feed worth advertising: posts and logs together (layouts/_default/rss.xml) */}}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}: posts and logs">
+{{- end }}

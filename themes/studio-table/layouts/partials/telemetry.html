@@ -1,0 +1,32 @@
+{{- /* Umami: cookieless page views and a few events. No personal data, no cookies, no fingerprinting.
+       The script loads only in production builds with a real params.umami.websiteId, and not at all
+       under Do Not Track (data-do-not-track is Umami's own second check). window.track(name, data)
+       no-ops whenever Umami is absent: dev server, placeholder id, DNT, blocked script.
+
+       Events (props in braces)
+         read        {depth: 25|50|75|100, slug, kind: post|log}  js/read.js, once per depth per view
+         outbound    {target: github|linkedin|leetcode|email|resume}  washi links on home and /work/
+         nudge       {to: latest-post|latest-log|all-posts|all-logs}  clothesline tags on home
+         see-work    {}                      "see my work" on home
+         switch      {to: posts|logs}        blog index swatches
+         filter      {tag}                   blog index tag tabs; tag "all" for the reset tab
+         work-link   {item, kind: case-study|repo|external}  project links on /work/
+         theme       {to: strawberry-matcha|cranberry-cold-brew}  js/theme.js, user choices only
+         easter-egg  {which: plant|cat}      js/home.js, at most one per egg every 3s
+       Click events are data-umami-event attributes; read, theme and easter-egg are sent from JS. */ -}}
+{{- $u := site.Params.umami | default dict }}
+<script>window.track=function(n,d){try{if(window.umami&&typeof umami.track==="function")umami.track(n,d)}catch(e){}};</script>
+{{- if and hugo.IsProduction $u.websiteId $u.src (ne $u.websiteId "UMAMI-WEBSITE-ID-PLACEHOLDER") }}
+<script>
+(function(){
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  var s = document.createElement("script");
+  s.defer = true;
+  s.src = {{ $u.src }};
+  s.setAttribute("data-website-id", {{ $u.websiteId }});
+  s.setAttribute("data-domains", {{ $u.domains | default (urls.Parse site.BaseURL).Hostname }});
+  s.setAttribute("data-do-not-track", "true");
+  document.head.appendChild(s);
+})();
+</script>
+{{- end }}

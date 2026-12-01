@@ -1,0 +1,2 @@
+{{- /* data-umami-event attributes (returned as HTMLAttr) for an outbound link. Context: its URL. */ -}}
+{{- return (printf ` data-umami-event="outbound" data-umami-event-target="%s"` (partial "telemetry/target.html" .) | safeHTMLAttr) -}}

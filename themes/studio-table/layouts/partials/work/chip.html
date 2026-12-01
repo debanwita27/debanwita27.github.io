@@ -1,0 +1,9 @@
+{{- /* A tag chip that is only a label (Work items have no filter to link to). Context: dict name, tone.
+       tone names a chip family in data/tags.yaml (cocoa, sage, terracotta, rose, guave, nude, sand,
+       ochre); the first tag of that family lends its colours, unknown tones fall back to _default. */ -}}
+{{- $d := index site.Data.tags "_default" }}
+{{- $found := false }}
+{{- range $k, $v := site.Data.tags }}{{ if and (not $found) (eq $v.family $.tone) }}{{ $d = $v }}{{ $found = true }}{{ end }}{{ end }}
+{{- if and .tone (not $found) }}{{ warnf "work/chip: unknown tone %q for %q, using _default" .tone .name }}{{ end }}
+<span class="tagchip" style="{{ printf "--chip-l:%s;--chip-d:%s;--chip-t:%s" $d.chip.light $d.chip.dark $d.ink.dark | safeCSS }}">{{ .name }}</span>
+{{- /**/ -}}
