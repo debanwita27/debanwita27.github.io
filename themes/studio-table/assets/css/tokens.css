@@ -14,9 +14,8 @@
   --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .3 0 0 0 0 .29 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");   /* neutral, fainter grain for the light theme so the cream stays ivory */
   --grain-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .88 0 0 0 0 .81 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   /* ruled papers: rule spacing == line-height, and every vertical measure is a whole number of
-     it. home.js measures the baseline and offsets the rules, so only these need changing. */
+     it. home.js measures the baseline and offsets the rules, so only this needs changing. */
   --L:28px;      /* about sheet, ~ --fs-body x --lh-body */
-  --L2:26px;     /* projects card, --fs-small descriptions with room for the dotted rule */
 
   /* ---- type scale: every font-size in the theme comes from here ---- */
   --fs-body:17px;    --lh-body:1.65;     /* prose: posts, logs, stub pages, about sheet */
@@ -64,6 +63,9 @@
   /* switcher */
   --sw-track:#EEEAE3; --sw-edge:rgba(58,38,36,.16); --sw-on:#EDBCC4; --sw-on-ink:#3A2624; --sw-off-ink:#4A3532;
   --clip-fill:#E58FA0; --clip-ol:#1A100C;
+  /* blog-index swatches: miniatures of .ground-posts (pink gingham) and .ground-logs (matcha checker) */
+  --fab-post:linear-gradient(90deg, rgba(216,164,175,.7) 50%, transparent 0) 0 0/12px 12px, linear-gradient(rgba(216,164,175,.7) 50%, transparent 0) 0 0/12px 12px, #F7EEE8;
+  --fab-log:conic-gradient(rgba(176,186,124,.75) 25%, transparent 0 50%, rgba(176,186,124,.75) 0 75%, transparent 0) 0 0/16px 16px, #F4F2EB;
   /* nav hover sits on the darkest gingham square, so it runs a step deeper than --madder */
   --nav-hover:#843646;
   --lb-ink:#F8F1E7; --lb-hover:#A84F5C;
@@ -95,6 +97,10 @@
   --shadow:0,0,0;
   --sw-track:#2F1C14; --sw-edge:rgba(234,206,170,.3); --sw-on:#EACEAA; --sw-on-ink:#2A1610; --sw-off-ink:#B9A284;
   --clip-fill:#D98A98; --clip-ol:#1A100C;
+  /* the dark plaid and chocolate grounds are too dark to carry an edge, so their swatches stay mid-light:
+     the near-black outline on the fill is what clears 3:1 against the paper */
+  --fab-post:linear-gradient(90deg, rgba(110,34,52,.42) 50%, transparent 0) 0 0/12px 12px, linear-gradient(rgba(110,34,52,.42) 50%, transparent 0) 0 0/12px 12px, #C9909B;
+  --fab-log:conic-gradient(rgba(84,56,34,.5) 25%, transparent 0 50%, rgba(84,56,34,.5) 0 75%, transparent 0) 0 0/16px 16px, #C8A57F;
   --lb-ink:#F8F1E7; --lb-hover:#8E3A4B;
   --nav-hover:initial; /* unset: nav hover falls back to each page's --madder */
   /* metal is champagne here, never silver */

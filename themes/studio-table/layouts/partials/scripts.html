@@ -4,5 +4,6 @@
 {{- if eq $kind "home" }}{{ $js = $js | append (resources.Get "js/home.js") }}{{ end }}
 {{- if eq $kind "post" }}{{ $js = $js | append (resources.Get "js/post.js") }}{{ end }}
 {{- if eq $kind "index" }}{{ $js = $js | append (resources.Get "js/index.js") }}{{ end }}
+{{- if eq $kind "work" }}{{ $js = $js | append (resources.Get "js/work.js") }}{{ end }}
 {{- $bundle := $js | resources.Concat (printf "js/%s.js" $kind) | minify | fingerprint }}
 <script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" defer></script>

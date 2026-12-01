@@ -128,6 +128,31 @@ html.theme-fade, html.theme-fade :not(.theme, .theme *), html.theme-fade :not(.t
 .tape--at-top-right{left:auto;right:44px}
 .tape--at-corner-left{top:-6px;left:-18px;--tr:-38deg}
 .tape--at-corner-right{top:-6px;left:auto;right:-18px;--tr:38deg}
+/* Washi links (home hero, Work): each link, or .w label, is a strip of the tape named by its
+   tape--NAME class. */
+.washi{display:flex;flex-wrap:wrap;gap:14px 10px;margin-top:18px}
+.washi a,.washi .w{display:inline-block;font-family:var(--f-body);font-weight:500;font-size:var(--fs-ui-sm);letter-spacing:.04em;text-decoration:none;padding:7px 12px;color:var(--tape-ink);position:relative;isolation:isolate;
+  transition:translate .3s var(--ease), rotate .3s var(--ease)}
+/* the tape shape lives on ::before so the focus outline isn't clipped */
+.washi a::before,.washi .w::before{content:"";position:absolute;inset:0;z-index:-1;opacity:var(--washi-o);background:var(--tape-bg);box-shadow:0 1px 2px rgba(var(--shadow),.14);
+  clip-path:polygon(0 10%,3% 0,6% 12%,9% 0,91% 0,94% 10%,97% 0,100% 12%,100% 90%,97% 100%,94% 88%,91% 100%,9% 100%,6% 88%,3% 100%,0 90%)}
+.washi li:nth-child(5n+1) > *{rotate:-2deg}
+.washi li:nth-child(5n+2) > *{rotate:1.5deg}
+.washi li:nth-child(5n+3) > *{rotate:-1deg}
+.washi li:nth-child(5n+4) > *{rotate:2deg}
+.washi li:nth-child(5n+5) > *{rotate:-1.5deg}
+.washi a:hover,.washi a:focus-visible{rotate:0deg;translate:0 -3px}
+/* Wood ruler (home clothesline, Work experience): a .ruler holding a .scale of ticks every 1/5/10%.
+   Each page places it; labels are spans positioned with left:N%. */
+.ruler{position:relative;height:52px;background-color:var(--wood);background-image:var(--grain-p);
+  border:1px solid rgba(var(--shadow),.32);border-radius:2px;box-shadow:0 10px 16px -12px rgba(var(--shadow),.55)}
+.scale{position:absolute;left:14px;right:14px;top:0;bottom:0;border-right:1px solid var(--wood-ink);
+  background-image:linear-gradient(90deg, var(--wood-ink) 1px, transparent 1px),linear-gradient(90deg, var(--wood-ink) 1px, transparent 1px),linear-gradient(90deg, color-mix(in srgb, var(--wood-ink) 70%, transparent) 1px, transparent 1px);
+  background-size:10% 18px,5% 12px,1% 7px;background-repeat:repeat-x}
+.scale span{position:absolute;bottom:5px;font-family:var(--f-body);font-weight:500;font-size:var(--fs-label);font-variant-numeric:tabular-nums;color:var(--wood-num);translate:-50% 0;line-height:1}
+/* Stitched panel (home GitHub graph, Work sign-off): panel cloth with a dashed running stitch. */
+.stitch{position:relative;background-color:var(--panel);background-image:var(--grain-p);color:var(--p-ink);
+  outline:1.5px dashed var(--panel-dash);outline-offset:-12px;box-shadow:inset 0 0 0 1px var(--paper-edge), 0 18px 26px -18px rgba(var(--shadow),.5)}
 .display{font-family:var(--f-display);font-weight:var(--fw-title);font-variation-settings:"opsz" 60,"SOFT" 0,"WONK" 0;letter-spacing:-.01em;line-height:1.02}
 .page-title{font-size:var(--fs-h1-index);color:var(--ink)}
 .page-title + .hand{display:block;font-size:var(--fs-hand-l);line-height:1.1;color:var(--madder);rotate:-2deg;margin-top:8px}
@@ -169,10 +194,10 @@ a.tagchip:hover{--bg:color-mix(in srgb, var(--c) 24%, var(--paper))}
    Links with a class (chips, washi, tags, tangent markers, back links) and links wrapping an image
    keep their own styles. Contexts retune the colour through --link-c: tangent notes and
    highlights sit on tinted fills where the accent would miss 4.5:1, so they use the text colour. */
-:is(.post-body,.stub-body,.sheet,.shelf-cap,.role) a:not([class]):not(:has(img,figure,svg)){color:var(--link-c,var(--p-madder));font-family:var(--f-body);font-weight:600;text-decoration:none;
+:is(.post-body,.stub-body,.sheet,.shelf-cap,.role,.work) a:not([class]):not(:has(img,figure,svg)){color:var(--link-c,var(--p-madder));font-family:var(--f-body);font-weight:600;text-decoration:none;
   background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .18s var(--ease)}
-:is(.post-body,.stub-body,.sheet,.shelf-cap,.role) a:not([class]):not(:has(img,figure,svg)):is(:hover,:focus-visible){background-size:100% 1.5px}
+:is(.post-body,.stub-body,.sheet,.shelf-cap,.role,.work) a:not([class]):not(:has(img,figure,svg)):is(:hover,:focus-visible){background-size:100% 1.5px}
 /* external: a small raised arrow; the word joiner keeps it from wrapping alone, the empty alt text keeps it out of the accessibility tree */
-:is(.post-body,.stub-body,.sheet,.shelf-cap,.role) a:not([class]):not(:has(img,figure,svg)):is([href^="http://"],[href^="https://"]):not(:is([href^="https://debanwita.me"],[href^="http://debanwita.me"],[href^="https://www.debanwita.me"],[href^="http://www.debanwita.me"]))::after{content:"\2060\2197";content:"\2060\2197" / "";font-size:.8em;line-height:0;vertical-align:.2em;margin-left:.12em}
+:is(.post-body,.stub-body,.sheet,.shelf-cap,.role,.work) a:not([class]):not(:has(img,figure,svg)):is([href^="http://"],[href^="https://"]):not(:is([href^="https://debanwita.me"],[href^="http://debanwita.me"],[href^="https://www.debanwita.me"],[href^="http://www.debanwita.me"]))::after{content:"\2060\2197";content:"\2060\2197" / "";font-size:.8em;line-height:0;vertical-align:.2em;margin-left:.12em}
 .tn,.tn-hl{--link-c:currentColor}

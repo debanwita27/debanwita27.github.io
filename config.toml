@@ -12,6 +12,7 @@ googleAnalytics = '' # G-MEASUREMENT_ID
 enableEmoji = true
 
 # No tag pages: tags in front matter only drive the in-page filter on /posts/ (?tag=<name>).
+# /posts/ is the blog index for posts and logs together (?show=logs); /logs/ redirects there.
 disableKinds = ["taxonomy", "term"]
 
 # set markup.highlight.noClasses=false to enable code highlight
@@ -23,21 +24,26 @@ disableKinds = ["taxonomy", "term"]
 
 [menu]
   # About lives on the home page, so it has no menu entry of its own.
+  # params.sections: the entry also counts as current on every page in these sections.
   [[menu.main]]
     pageRef="/"
     name = 'home'
     url = '/'
     weight = 10
   [[menu.main]]
-    pageRef="posts"
-    name = 'posts'
-    url = '/posts/'
+    pageRef="work"
+    name = 'work'
+    url = '/work/'
     weight = 20
+    [menu.main.params]
+      sections = ["work"]
   [[menu.main]]
-    pageRef="logs"
-    name = 'logs'
-    url = '/logs/'
+    pageRef="posts"
+    name = 'blog'
+    url = '/posts/'
     weight = 30
+    [menu.main.params]
+      sections = ["posts", "logs"]
 
 [params]
   sitename = "Debanwita Mahato"

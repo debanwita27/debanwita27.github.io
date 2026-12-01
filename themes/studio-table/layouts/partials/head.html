@@ -26,7 +26,7 @@
        only serves an axis that is in the request. DM Sans 400-700 (700 is <strong>), italic 400. */}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,380..420,0,0;1,9..144,380,0..100,0..1&display=swap">
 {{- $switcher := cond (eq site.Params.themeSwitcher "pour") "pour" "pill" }}
-{{- $page := cond (eq $kind "home") "home" (cond (eq $kind "post") "post" "stub") }}
+{{- $page := cond (in (slice "home" "post" "work") $kind) $kind "stub" }}
 {{- $res := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") (resources.Get (printf "css/switch-%s.css" $switcher)) (resources.Get (printf "css/%s.css" $page)) }}
 {{- $css := $res | resources.Concat (printf "css/%s.css" $kind) | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -1,0 +1,26 @@
+# Toolbox: four columns of washi labels. Each label: [tool, what for].
+# tapes: the labels take these in order, wrapping round. peony-dots is left out (its dots fight
+# the text), and pinks (strawberry-stripe, peach-pinstripe) stay apart and under a third.
+tapes: [matcha-diagonal, strawberry-stripe, sky-check, lavender-plain, sky-check, matcha-diagonal, lavender-plain, peach-pinstripe, lavender-plain, matcha-diagonal, strawberry-stripe, sky-check, matcha-diagonal]
+groups:
+  - name: design
+    items:
+      - [Figma, every day]
+      - [Framer, "sites, prototypes"]
+      - [Design systems, tokens to components]
+      - [Accessibility, "contrast, keyboards"]
+  - name: build
+    items:
+      - [React / Next.js, product UI]
+      - [CSS + animation, "with Rive, Remotion"]
+      - [Hugo, this site]
+      - [Python, "scripts, terminal fun"]
+  - name: data + shipping
+    items:
+      - [Supabase / Postgres, data]
+      - [Railway, deploys]
+      - [Playwright, "tests, screenshots"]
+  - name: agents
+    items:
+      - [Claude Code, daily driver]
+      - [Agents + MCP, grounded in product]

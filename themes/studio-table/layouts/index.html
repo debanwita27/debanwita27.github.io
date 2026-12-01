@@ -36,7 +36,9 @@
     <section class="wrap about" aria-labelledby="about-h">
       <div class="about-left">
         {{ partial "home/shelf.html" . }}
-        {{ partial "home/projects.html" . }}
+        {{- with site.GetPage "/work" }}
+        <a class="to-work" href="{{ .RelPermalink }}"><span class="k">projects, case studies, the toolbox</span><span class="t">see my work<svg aria-hidden="true"><use href="#s-arrow"/></svg></span></a>
+        {{- end }}
       </div>
       <article class="sheet" id="sheet">
         {{ partial "tape.html" (dict "name" "sky-check" "tilt" -2) }}

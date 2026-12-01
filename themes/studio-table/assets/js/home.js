@@ -109,14 +109,6 @@
       const meta = $('.meta', sheet);
       if (meta) sheet.style.setProperty('--mshift', (bp - baseline(meta)) + 'px');
     }
-    const list = $('#plist'), v = list && $('.v', list), k = list && $('.k', list);
-    if (v && k){
-      const bv = baseline(v);
-      list.style.setProperty('--ry', bv + 'px');
-      list.style.setProperty('--kshift', (bv - baseline(k)) + 'px');
-      const more = $('.more', list);
-      if (more){ more.style.top = '0px'; list.style.setProperty('--moreshift', (bv - baseline(more)) + 'px'); more.style.top = ''; }
-    }
   }
   snap();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);

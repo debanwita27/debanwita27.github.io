@@ -1,0 +1,4 @@
+{{- /* An "image here" slot: a hand-drawn crossed box, labelled, until a real image exists.
+       Context: dict label, ar (optional aspect ratio, e.g. "16/10"). */ -}}
+<div class="ph"{{ with .ar }} style="--ar:{{ . }}"{{ end }}><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 5C30 30 62 66 97 95M97 4C66 34 36 64 4 96"/></svg><span>image here · {{ .label }}</span></div>
+{{- /**/ -}}

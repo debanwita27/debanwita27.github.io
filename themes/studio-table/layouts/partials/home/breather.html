@@ -38,7 +38,7 @@
           <a class="t main" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
           <span class="d"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></span>
           <span class="rule" aria-hidden="true"></span>
-          <a class="more" href="{{ "logs/" | relURL }}">all logs {{ $arrow }}</a>
+          <a class="more" href="{{ "posts/?show=logs" | relURL }}">all logs {{ $arrow }}</a>
         </div>{{ $peg }}
       </div></div></div>
       {{- end }}

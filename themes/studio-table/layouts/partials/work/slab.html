@@ -1,0 +1,4 @@
+{{- /* A section heading on Work: number, title (the h2) and an optional handwritten note, on a paper
+       slab. Context: dict id (for aria-labelledby), s (dict num, title, note). */ -}}
+<div class="slab paper"><span class="mono" aria-hidden="true">{{ .s.num }}</span><h2 class="display" id="{{ .id }}">{{ .s.title }}</h2>{{ with .s.note }}<span class="hand">{{ . }}</span>{{ end }}</div>
+{{- /**/ -}}

@@ -1,0 +1,45 @@
+# Side projects: Terminal Fun on a double card with the ASCII campfire, then one ruled index card
+# per project, then the older drawer (what used to be the projects card on home).
+#   lang:        the small uppercase line ("python", "unity · c#")
+#   link:        a public URL; link_text overrides "github ↗"
+#   placeholder: true when there's no real link yet; shows a "placeholder" mark instead of a link
+featured:
+  name: Terminal Fun
+  blurb: 24 generative terminal animations and 8 small games in pure Python. It plays in the spare terminal while an AI agent works, and ends with fireworks when the agent finishes.
+  lang: python
+  link: https://github.com/debanwita27/terminal-fun
+items:
+  - name: Repainting the site
+    blurb: This site, redrawn by hand in two themes. The log has the whole story.
+    lang: hugo
+    link_text: read the log
+    placeholder: true # TODO confirm: link the log once it's written
+  - name: IWantToLearnAboutX
+    blurb: A daily GitHub Action that emails me the next part of a deep dive on one topic.
+    lang: github actions
+    link: https://github.com/debanwita27/IWantToLearnAboutX
+  - name: Canvas Stuff
+    blurb: Generative art in the browser, mostly for the kicks.
+    lang: javascript
+    link: https://github.com/debanwita27/Canvas_Stuff
+  - name: Figma plugins
+    blurb: Small helpers for the design team. Names and links to
+    lang: figma api
+    confirm: true # TODO confirm names and links
+    placeholder: true
+  - name: Naksha
+    blurb: AR indoor navigation, built in Unity.
+    lang: unity · c#
+    link: https://github.com/debanwita27/Naksha
+older:
+  heading: the older drawer
+  note: from the home card
+  items:
+    - {name: SocketProg, desc: "Multi-user moodboard notes, React and Socket.io", url: https://github.com/debanwita27/SocketProg}
+    - {name: Agrodev, desc: Farmer portal with ML crop picks, url: https://github.com/debanwita27/BetaWare}
+    - {name: LinkedIn Connect, desc: An accept-all Chrome extension, url: https://github.com/debanwita27/LinkedIn-Connect}
+    - {name: Design Stuff, desc: Small UI experiments, url: https://github.com/debanwita27/Design_Stuff}
+    - {name: ML Stuff, desc: Most of my ML projects, url: https://github.com/debanwita27/ML-Stuff}
+  more:
+    text: …and more on my github
+    url: https://github.com/debanwita27

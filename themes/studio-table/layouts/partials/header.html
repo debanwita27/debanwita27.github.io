@@ -6,7 +6,9 @@
       <ul>
         {{- range site.Menus.main }}
         {{- $cur := false }}
-        {{- if eq .URL "/" }}{{ $cur = $page.IsHome }}{{ else }}{{ $cur = hasPrefix $page.RelPermalink .URL }}{{ end }}
+        {{- if eq .URL "/" }}{{ $cur = $page.IsHome }}
+        {{- else if .Params.sections }}{{ $cur = in .Params.sections $page.Section }}
+        {{- else }}{{ $cur = hasPrefix $page.RelPermalink .URL }}{{ end }}
         <li><a href="{{ .URL }}"{{ if $cur }} aria-current="page"{{ end }}>{{ .Name }}{{ if $cur }}<svg viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><use href="#s-circle"/></svg>{{ end }}</a></li>
         {{- end }}
       </ul>

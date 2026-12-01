@@ -1,0 +1,52 @@
+# Selected work: one editorial row per item on /work/, in this order.
+#   name, outcome (italic line), did ("what I did"), role, year
+#   confirm: true      shows a handwritten "confirm" after the year until you've checked it
+#   internal: true     adds the dashed "internal" stamp (described only, never shown)
+#   slug: <name>       the case study at content/work/<name>/. The row links to it only when that
+#                      page exists (drafts only build with -D); otherwise it says "case study soon".
+#   cover: <words>     the "image here" label on the cover slot until real covers exist
+#   tags: name + tone. tone is a chip family from data/tags.yaml:
+#         cocoa, sage, terracotta, rose, guave, nude, sand, ochre
+#   pick: true         the dashed "your pick" slot; only name is read
+items:
+  - name: Detours
+    slug: detours
+    outcome: A daily mini-game in the Headout app, with streaks, Blimps and credits to keep people coming back.
+    did: Built the game and its analytics and release pipeline, and replaced three design-system dependencies with one the repo owns.
+    role: Design engineer
+    year: "2025"
+    confirm: true # TODO confirm year
+    internal: true
+    cover: game screens
+    tags:
+      - {name: product ui, tone: cocoa}
+      - {name: games, tone: terracotta}
+      - {name: design systems, tone: sage}
+  - name: No more jumpy pages
+    slug: no-more-jumpy-pages
+    outcome: A measured audit of skeletons and layout shift across web and app, then fixes in about eight repos.
+    did: Set up the measurements, found where pages jump, and fixed the worst of it repo by repo.
+    role: Design engineer
+    year: "2025"
+    confirm: true # TODO confirm year
+    internal: true
+    cover: before / after frames
+    tags:
+      - {name: performance, tone: guave}
+      - {name: web, tone: cocoa}
+      - {name: app, tone: nude}
+  - name: HOBrandPages
+    slug: hobrandpages
+    outcome: Headout’s public brand and careers pages, with hiring moved onto Ashby.
+    did: Built the pages, switched the careers flow to Ashby, and set up CI that holds no keys.
+    role: Design engineer
+    year: "2024"
+    confirm: true # TODO confirm year
+    internal: true
+    cover: careers page
+    tags:
+      - {name: web, tone: cocoa}
+      - {name: ci, tone: sand}
+      - {name: brand, tone: rose}
+  - name: your pick # TODO confirm: a fourth case study, or delete this item
+    pick: true

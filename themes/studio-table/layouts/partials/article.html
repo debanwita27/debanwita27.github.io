@@ -18,7 +18,7 @@
   {{- if lt $i $last }}{{ $body = add $body "</p>" }}{{ end }}
   {{- $body = add $body $asides }}
 {{- end }}
-{{- /* The same article for posts and logs; only the ground differs. */ -}}
+{{- /* The same article for posts, logs and work case studies; only the ground differs. */ -}}
 <div class="page ground {{ cond (eq .Section "logs") "ground-logs" "ground-posts" }}">
 {{ partial "header.html" . }}
 <main class="wrap post-main">
@@ -39,7 +39,9 @@
     <div class="post-body">
       {{ $body | safeHTML }}
     </div>
-    <a class="back" href="{{ printf "%s/" .Section | relURL }}"><svg aria-hidden="true"><use href="#s-arrow"/></svg>all {{ .Section }}</a>
+    {{- /* logs live on the blog index under ?show=logs; /logs/ itself only redirects there */}}
+    {{- $back := index (dict "posts" "posts/" "logs" "posts/?show=logs" "work" "work/") .Section | default (printf "%s/" .Section) }}
+    <a class="back" href="{{ $back | relURL }}"><svg aria-hidden="true"><use href="#s-arrow"/></svg>all {{ .Section }}</a>
   </article>
 </main>
 </div>

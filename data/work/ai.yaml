@@ -1,0 +1,46 @@
+# Working with AI: the product-os pipeline, then one taped card per tool, then "how I work".
+lead:
+  label: the lead project
+  name: product-os
+  internal: true
+  blurb: A product agent for PMs and designers. It brainstorms what to build, works out how, then prototypes it, with a design critique on every round. It reads from a product knowledge base, so ideas start from how Headout actually works.
+  # the round stamp: "97 of 109 commits are mine"
+  stat: "97"
+  of: of 109 commits
+  stat_tail: are mine
+  steps:
+    - {name: brainstorm, what: what to build}
+    - {name: ideate, what: how to build it}
+    - {name: prototype, what: build the thing}
+  loop: design critique
+  kb: product knowledge base
+  kb_note: flows, components, rules
+# tools: name, blurb, tag {name, tone} (tones as in selected.yaml)
+#   note:     a handwritten aside after the name (e.g. "name provisional")
+#   link:     a public repo; shown as the link instead of the "internal" stamp
+#   internal: true for the dashed stamp
+tools:
+  - name: Vulcan + review-bench
+    blurb: "An AI pull-request reviewer, rolled out only after it cleared an eval gate I designed: blind judging, with precision and noise measured."
+    tag: {name: evals, tone: sage}
+    internal: true
+  - name: Mozart
+    blurb: A partner brief goes in, on-brand email HTML comes out, then it’s refined from comments. My largest solo build.
+    tag: {name: email, tone: sand}
+    internal: true
+  - name: Otto
+    note: name provisional # TODO confirm name
+    blurb: A Slack bot that keeps watch on SEO and tells the team what changed. Hardened for daily use.
+    tag: {name: slack bot, tone: nude}
+    internal: true
+  - name: Porygon MCP, design-sidekick, design-skills
+    blurb: Ways to ground agents in product knowledge and in our design rules, so what they make looks like ours.
+    tag: {name: grounding, tone: rose}
+    internal: true
+  - name: keyframe
+    blurb: Motion analysis for language models, so a model can read an animation. Plus the product-os launch video.
+    tag: {name: motion, tone: terracotta}
+    link: https://github.com/debanwita27/keyframe
+how:
+  title: How I work with agents
+  text: I run a few named sessions side by side, let some work overnight under written ground rules, and give every one a spend cap.

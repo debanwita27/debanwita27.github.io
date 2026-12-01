@@ -1,5 +1,5 @@
-/* Plain, readable layout for the posts and logs indexes and for the pages that have not had
-   their own design pass yet: about and 404. */
+/* Plain, readable layout for the blog index and for the pages that have not had their own
+   design pass yet: about and 404. */
 .stub-main{padding-block:clamp(28px,5vw,60px) clamp(80px,10vw,120px)}
 .stub{max-width:740px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(20px,5vw,56px)}
 .stub .page-title{margin-bottom:18px}
@@ -19,8 +19,46 @@
 .stub-body img{max-width:100%;height:auto}
 .stub-back{display:inline-block;margin-top:28px;font-family:var(--f-hand);font-weight:500;font-size:var(--fs-hand)}
 
-/* ============================ posts / logs index ============================ */
+/* ============================ blog index (posts + logs) ============================ */
 .ix{--tab-bg:color-mix(in srgb, var(--p-ink) 6%, var(--paper));--tab-hover:color-mix(in srgb, var(--p-ink) 11%, var(--paper));--tab-edge:color-mix(in srgb, var(--p-ink) 12%, transparent)}
+
+/* Without JS: both lists, each under a small heading. With JS (.is-switched) the switch names
+   the list on screen, so the heading is kept for screen readers only. */
+.ix-sec{position:relative}
+.ix-sec + .ix-sec{margin-top:36px}
+.ix-sec-h{font-family:var(--f-display);font-weight:var(--fw-display);font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:-.01em;color:var(--p-head);margin-bottom:6px}
+.ix.is-switched .ix-sec + .ix-sec{margin-top:0}
+.ix.is-switched .ix-sec-h{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ix.is-switched .ix-sec:not(.is-on) .ix-list{margin-top:0;border-top:0}
+
+/* posts / logs: two fabric swatches beside the title, cut from the post gingham and the log checker.
+   The one showing is pinned, stitched and squared up; the other lies loose and tilted. */
+.ix-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 34px;margin-bottom:18px}
+.stub .ix-head .page-title{margin-bottom:0}
+.ix-swatches{display:flex;gap:18px;padding-bottom:4px}
+.ix-swatch{appearance:none;border:0;background:none;cursor:pointer;padding:12px 4px 2px;margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;color:var(--p-soft)}
+/* four 1px drop-shadows trace the pinked edge, which a border can't follow through clip-path */
+.ix-swatch .cw{display:block;filter:drop-shadow(1px 0 0 var(--ol)) drop-shadow(-1px 0 0 var(--ol)) drop-shadow(0 1px 0 var(--ol)) drop-shadow(0 -1px 0 var(--ol));transition:transform .32s var(--ease)}
+.ix-swatch .cloth{display:block;width:52px;height:52px;position:relative;background:var(--fab-post);
+  clip-path:polygon(0 0,8% 4%,16% 0,25% 4%,33% 0,41% 4%,50% 0,58% 4%,66% 0,75% 4%,83% 0,91% 4%,100% 0,96% 8%,100% 16%,96% 25%,100% 33%,96% 41%,100% 50%,96% 58%,100% 66%,96% 75%,100% 83%,96% 91%,100% 100%,91% 96%,83% 100%,75% 96%,66% 100%,58% 96%,50% 100%,41% 96%,33% 100%,25% 96%,16% 100%,8% 96%,0 100%,4% 91%,0 83%,4% 75%,0 66%,4% 58%,0 50%,4% 41%,0 33%,4% 25%,0 16%,4% 8%)}
+.ix-swatch[data-show="logs"] .cloth{background:var(--fab-log)}
+.ix-swatch .cloth::after{content:"";position:absolute;inset:8px;border:1.5px dashed var(--ol);opacity:0;transition:opacity .2s ease}
+.ix-swatch .lbl{font:500 15px/1.2 var(--f-body);display:inline-flex;gap:5px;align-items:baseline}
+.ix-swatch .n{font-size:var(--fs-meta);font-variant-numeric:tabular-nums}
+.ix-swatch .pin{position:absolute;top:0;left:calc(50% + 8px);width:18px;height:26px;overflow:visible;opacity:0;transform:translateY(-6px) scale(.7);transform-origin:50% 100%;transition:opacity .2s ease, transform .3s var(--ease)}
+.ix-swatch .pin path{fill:none;stroke:var(--ol);stroke-width:1.6;stroke-linecap:round}
+.ix-swatch .pin-head{fill:var(--clip-fill);stroke:var(--ol);stroke-width:1.6}
+.ix-swatch .pin-shine{fill:#fff;opacity:.7}
+.ix-swatch[data-show="posts"] .cw{transform:rotate(5deg) scale(.9)}
+.ix-swatch[data-show="logs"] .cw{transform:rotate(-6deg) scale(.9)}
+.ix-swatch:not([aria-pressed="true"]):hover .cw{transform:rotate(0) scale(.95) translateY(-3px)}
+.ix-swatch:not([aria-pressed="true"]):hover .lbl{color:var(--p-madder)}
+.ix-swatch[aria-pressed="true"]{cursor:default;color:var(--p-ink)}
+.ix-swatch[aria-pressed="true"] .cw{transform:rotate(-2deg) scale(1)}
+.ix-swatch[aria-pressed="true"] .cloth::after{opacity:1}
+.ix-swatch[aria-pressed="true"] .lbl{font-weight:600}
+.ix-swatch[aria-pressed="true"] .pin{opacity:1;transform:none}
+.ix-swatch:focus-visible{outline:2px dashed var(--p-madder);outline-offset:2px;border-radius:4px}
 
 /* Filter: divider tabs standing on a baseline rule, each with a lip in its tag colour.
    The rule is a background so it always spans the visible width, even while the row scrolls;
@@ -32,6 +70,7 @@
 .ix-tabs.more-r{-webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 28px), transparent);mask-image:linear-gradient(90deg, #000 calc(100% - 28px), transparent)}
 .ix-tabs.more-l.more-r{-webkit-mask-image:linear-gradient(90deg, transparent, #000 28px calc(100% - 28px), transparent);mask-image:linear-gradient(90deg, transparent, #000 28px calc(100% - 28px), transparent)}
 .ix-tabs[hidden]{display:none}
+.ix-tabs.is-leaving{position:absolute;top:0;left:0;right:0;pointer-events:none}
 .ix-tab{--c:var(--chip-l, transparent);flex:none;appearance:none;border:0;margin:0 0 2px;cursor:pointer;
   display:inline-flex;align-items:baseline;gap:6px;padding:9px 13px 7px;border-radius:9px 9px 0 0;
   font:500 var(--fs-ui)/1.2 var(--f-body);letter-spacing:.01em;color:var(--p-ink);background-color:var(--tab-bg);
@@ -76,3 +115,7 @@
   .ix-meta{grid-column:1;grid-row:auto;white-space:normal}
   .ix-tab{padding-inline:12px}
 }
+
+/* the tag tabs sit on their own row, right-aligned to balance the sheet */
+.ix-tabs > .ix-tab:first-child{margin-left:auto}
+@media (max-width:560px){.ix-tabs > .ix-tab:first-child{margin-left:0}}
