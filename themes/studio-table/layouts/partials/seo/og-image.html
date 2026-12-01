@@ -1,0 +1,17 @@
+{{- /* The page's Open Graph card: dict "url" "width" "height" "alt". Posts, logs and case studies get
+       their own card; every other page shares the site card. Cards are built by seo/og-card.html. */ -}}
+{{- $site := dict "ground" "gingham" "hue" 32 "sat" 28 "tape" (slice 222 32) "accent" "#6B403B" }}
+{{- $looks := dict
+  "posts" (dict "ground" "gingham" "hue" 350 "sat" 42 "tape" (slice 350 58) "accent" "#94414F" "label" "post")
+  "logs"  (dict "ground" "checker" "hue" 68 "sat" 30 "tape" (slice 66 40) "accent" "#5C6630" "label" "log")
+  "work"  (merge $site (dict "label" "case study")) }}
+{{- $card := dict }}
+{{- if and .IsPage (isset $looks .Section) }}
+  {{- $l := index $looks .Section }}
+  {{- $kicker := $l.label }}{{ if not .Date.IsZero }}{{ $kicker = printf "%s · %s" $l.label (.Date.Format "2 Jan 2006") }}{{ end }}
+  {{- $card = merge $l (dict "title" .Title "kicker" $kicker "path" (printf "og/%s.png" (strings.Trim .RelPermalink "/"))) }}
+{{- else }}
+  {{- $card = merge $site (dict "title" site.Title "kicker" (site.Params.author.jobTitle | default "") "path" "og/site.png") }}
+{{- end }}
+{{- $img := partialCached "seo/og-card.html" $card $card.path }}
+{{- return dict "url" $img.Permalink "width" $img.Width "height" $img.Height "alt" $card.title -}}

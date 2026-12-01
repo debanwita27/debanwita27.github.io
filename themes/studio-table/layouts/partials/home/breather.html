@@ -24,10 +24,10 @@
       <div class="dip dip-post"><div class="hang" style="--sd:5.6s"><div class="kick" data-bump data-zone=".tag" data-with=".line,.dip">
         <div class="tag tag-post">
           <span class="k">fresh off the desk</span>
-          <a class="t main" href="{{ .RelPermalink }}">{{ index (split .LinkTitle ": ") 0 }}</a>
+          <a class="t main" href="{{ .RelPermalink }}" data-umami-event="nudge" data-umami-event-to="latest-post">{{ index (split .LinkTitle ": ") 0 }}</a>
           <span class="d"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></span>
           <span class="rule" aria-hidden="true"></span>
-          <a class="more" href="{{ "posts/" | relURL }}">all posts {{ $arrow }}</a>
+          <a class="more" href="{{ "posts/" | relURL }}" data-umami-event="nudge" data-umami-event-to="all-posts">all posts {{ $arrow }}</a>
         </div>{{ $peg }}
       </div></div></div>
       {{- end }}
@@ -35,10 +35,10 @@
       <div class="dip dip-log"><div class="hang" style="--sd:4.8s;--sdl:-2s"><div class="kick" data-bump data-zone=".tag" data-with=".line,.dip">
         <div class="tag tag-log">
           <span class="k">latest log</span>
-          <a class="t main" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          <a class="t main" href="{{ .RelPermalink }}" data-umami-event="nudge" data-umami-event-to="latest-log">{{ .LinkTitle }}</a>
           <span class="d"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></span>
           <span class="rule" aria-hidden="true"></span>
-          <a class="more" href="{{ "posts/?show=logs" | relURL }}">all logs {{ $arrow }}</a>
+          <a class="more" href="{{ "posts/?show=logs" | relURL }}" data-umami-event="nudge" data-umami-event-to="all-logs">all logs {{ $arrow }}</a>
         </div>{{ $peg }}
       </div></div></div>
       {{- end }}

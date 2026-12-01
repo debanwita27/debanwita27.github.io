@@ -12,17 +12,17 @@
         <p class="role">
           {{- with $a.role }}{{ . }} {{ end }}
           {{- with $a.employer }}<a href="{{ $a.employerURL }}">@{{ . }}</a>. {{ end }}
-          {{- with site.Params.resume }}Here's my <a href="{{ . }}">resume</a>.{{ end -}}
+          {{- with site.Params.resume }}Here's my <a href="{{ . }}"{{ partial "telemetry/outbound.html" . }}>resume</a>.{{ end -}}
         </p>
         <ul class="washi" aria-label="Elsewhere">
           {{- /* each link is a strip of tape; the social links take the patterns in this order, so no
                  two pinks touch, and the resume is always the plain one */}}
           {{- $wt := slice "strawberry-stripe" "matcha-diagonal" "sky-check" "peony-dots" }}
           {{- range $i, $s := site.Params.socialIcons }}
-          <li><a class="tape--{{ index $wt (mod $i (len $wt)) }}" href="{{ $s.url }}">{{ $s.label | default $s.name }}</a></li>
+          <li><a class="tape--{{ index $wt (mod $i (len $wt)) }}" href="{{ $s.url }}"{{ partial "telemetry/outbound.html" $s.url }}>{{ $s.label | default $s.name }}</a></li>
           {{- end }}
           {{- with site.Params.resume }}
-          <li><a class="tape--lavender-plain" href="{{ . }}">resume.pdf</a></li>
+          <li><a class="tape--lavender-plain" href="{{ . }}"{{ partial "telemetry/outbound.html" . }}>resume.pdf</a></li>
           {{- end }}
         </ul>
       </div>
@@ -37,7 +37,7 @@
       <div class="about-left">
         {{ partial "home/shelf.html" . }}
         {{- with site.GetPage "/work" }}
-        <a class="to-work" href="{{ .RelPermalink }}"><span class="k">projects, case studies, the toolbox</span><span class="t">see my work<svg aria-hidden="true"><use href="#s-arrow"/></svg></span></a>
+        <a class="to-work" href="{{ .RelPermalink }}" data-umami-event="see-work"><span class="k">projects, case studies, the toolbox</span><span class="t">see my work<svg aria-hidden="true"><use href="#s-arrow"/></svg></span></a>
         {{- end }}
       </div>
       <article class="sheet" id="sheet">

@@ -4,11 +4,11 @@
        (keeps /logs/ out of the back history), and a plain link if both are blocked. */ -}}
 {{- $to := "posts/?show=logs" | relURL -}}
 <!doctype html>
-<html lang="{{ site.LanguageCode | default "en" }}">
+<html lang="{{ site.Language.Lang | default "en" }}">
 <head>
 <meta charset="utf-8">
 <title>Logs · {{ site.Title }}</title>
-<link rel="canonical" href="{{ printf "%s?show=logs" ("posts/" | absURL) }}">
+<link rel="canonical" href="{{ "posts/" | absURL }}">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={{ $to }}">
 <script>location.replace({{ $to }});</script>

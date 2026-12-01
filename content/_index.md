@@ -1,6 +1,7 @@
 ---
 title: "Home"
 author : "Debanwita Mahato"
+aliases: ["/about/"]   # the old About page lives on home now
 # The home page doubles as About: the body below is the long version on the ruled sheet.
 aboutTitle: "About, the long version"
 updated: "Jan 2026"

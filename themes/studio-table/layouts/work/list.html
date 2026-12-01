@@ -18,7 +18,7 @@
         {{ with .Params.lede }}<p class="in-lede">{{ . }}</p>{{ end }}
         {{- with .Params.links }}
         <ul class="washi" aria-label="Links">
-          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}">{{ .text }}</a></li>{{ end }}
+          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></li>{{ end }}
         </ul>
         {{- end }}
         {{- with .Params.currently }}
@@ -59,7 +59,7 @@
             <div class="wk-foot">
               {{ with $w.tags }}<p class="chips">{{ range . }}{{ partial "work/chip.html" . }}{{ end }}</p>{{ end }}
               {{- if $page }}
-              <a class="more" href="{{ $page.RelPermalink }}">read the case study<span class="sr-only">: {{ $w.name }}</span> {{ $arrow }}</a>
+              <a class="more" href="{{ $page.RelPermalink }}"{{ partial "telemetry/work-link.html" (dict "item" $w.name "url" $page.RelPermalink "kind" "case-study") }}>read the case study<span class="sr-only">: {{ $w.name }}</span> {{ $arrow }}</a>
               {{- else }}
               <span class="soon">case study soon</span>
               {{- end }}
@@ -100,7 +100,7 @@
         <li class="minic paper paper2">{{ partial "tape.html" (dict "index" (add $i 2)) }}
           <h3>{{ $t.name }}{{ with $t.note }} <span class="cf">{{ . }}</span>{{ end }}</h3>
           <p>{{ $t.blurb }}</p>
-          <div class="row2">{{ with $t.tag }}{{ partial "work/chip.html" . }}{{ end }}{{ with $t.link }}<a href="{{ . }}">{{ replaceRE `^https?://` "" . }}</a>{{ else }}{{ if $t.internal }}{{ $int }}{{ end }}{{ end }}</div>
+          <div class="row2">{{ with $t.tag }}{{ partial "work/chip.html" . }}{{ end }}{{ with $t.link }}<a href="{{ . }}"{{ partial "telemetry/work-link.html" (dict "item" $t.name "url" .) }}>{{ replaceRE `^https?://` "" . }}</a>{{ else }}{{ if $t.internal }}{{ $int }}{{ end }}{{ end }}</div>
         </li>
         {{- end }}
         {{- with .how }}
@@ -144,7 +144,7 @@
             <p class="tp-b">{{ $p.blurb }}</p>
             {{ with $p.modes }}<ul class="hk-mode">{{ range . }}<li><b>{{ .name }}</b>{{ .what }}</li>{{ end }}</ul>{{ end }}
             {{- with $p.story }}{{ with site.GetPage . }}
-            <a class="more" href="{{ .RelPermalink }}">read the story {{ $arrow }}</a>
+            <a class="more" href="{{ .RelPermalink }}"{{ partial "telemetry/work-link.html" (dict "item" $p.name "url" .RelPermalink "kind" "case-study") }}>read the story<span class="sr-only">: {{ $p.name }}</span> {{ $arrow }}</a>
             {{- end }}{{ else }}
             <span class="soon">story soon</span>
             {{- end }}
@@ -206,10 +206,10 @@
           <h3 class="mono"><span>{{ .heading }}</span>{{ with .note }}<span>{{ . }}</span>{{ end }}</h3>
           <ul>
             {{- range .items }}
-            <li><span class="k">{{ .name }}</span><span>{{ .desc }} · <a href="{{ .url }}">github</a></span></li>
+            <li><span class="k">{{ .name }}</span><span>{{ .desc }} · <a href="{{ .url }}"{{ partial "telemetry/work-link.html" (dict "item" .name "url" .url) }}>github<span class="sr-only"> ({{ .name }})</span></a></span></li>
             {{- end }}
           </ul>
-          {{ with .more }}<p class="drawer-more"><a class="gh" href="{{ .url }}">{{ .text }}</a></p>{{ end }}
+          {{ with .more }}<p class="drawer-more"><a class="gh" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></p>{{ end }}
         </li>
         {{- end }}
       </ul>
@@ -244,11 +244,11 @@
         <span class="zz" aria-hidden="true"><span>z</span><span>z</span></span>
         <span class="napcat" aria-hidden="true">{{ partial "sprite.html" (dict "name" "catNap" "px" 4) }}</span>
         <h2 class="say" id="hi-h">{{ .title | default "say hi" }}</h2>
-        {{ with .email }}<p class="mail"><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+        {{ with .email }}<p class="mail"><a href="mailto:{{ . }}" data-umami-event="outbound" data-umami-event-target="email">{{ . }}</a></p>{{ end }}
         {{ with .text }}<p>{{ . }}</p>{{ end }}
         {{- with .links }}
         <ul class="washi" aria-label="Elsewhere">
-          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}">{{ .text }}</a></li>{{ end }}
+          {{- range . }}<li><a class="tape--{{ .tape | default "lavender-plain" }}" href="{{ .url }}"{{ partial "telemetry/outbound.html" .url }}>{{ .text }}</a></li>{{ end }}
         </ul>
         {{- end }}
         <div class="bottom"><span>{{ .colophon }}</span><span>back to <a href="#top">top</a></span></div>

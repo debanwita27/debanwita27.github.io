@@ -35,7 +35,10 @@
     const seg = radios.find(b => b.dataset.setTheme === t);
     pourInto(seg && seg.querySelector('.drink'));
     pourInto(pour && pour.querySelector('.drink'));
-    if (user) { try { localStorage.setItem(KEY, t); } catch (e) { /* storage blocked: the choice lasts for this visit */ } }
+    if (user) {
+      try { localStorage.setItem(KEY, t); } catch (e) { /* storage blocked: the choice lasts for this visit */ }
+      window.track?.('theme', {to: t});
+    }
     const apply = () => { target = null; root.dataset.theme = t; sync(); document.dispatchEvent(new CustomEvent('themechange')); };
     if (reduce) { apply(); return; }
     pending = setTimeout(() => {

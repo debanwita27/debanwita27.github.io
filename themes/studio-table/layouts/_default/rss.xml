@@ -1,0 +1,39 @@
+{{- /* The home feed (/index.xml) is posts and logs together, the one feed the head advertises.
+       Section feeds stay as Hugo makes them. Both skip pages partials/seo/noindex.html hides. */ -}}
+{{- $pages := .RegularPages }}
+{{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "in" (slice "posts" "logs") }}
+{{- else if not .IsSection }}{{ $pages = .Pages }}{{ end }}
+{{- $pages = where (where (where $pages "Draft" false) "Params.sample" "!=" true) "Params.noindex" "!=" true }}
+{{- $pages = $pages.ByDate.Reverse }}
+{{- $limit := site.Config.Services.RSS.Limit }}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end }}
+{{- $title := cond .IsHome (printf "%s: posts and logs" site.Title) (printf "%s · %s" .Title site.Title) }}
+{{- $rfc := "Mon, 02 Jan 2006 15:04:05 -0700" }}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ $title }}</title>
+    <link>{{ cond .IsHome ("posts/" | absURL) .Permalink }}</link>
+    <description>{{ partial "seo/description.html" . }}</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>{{ site.LanguageCode }}</language>
+    {{- range first 1 $pages }}
+    <lastBuildDate>{{ .Lastmod.Format $rfc | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format $rfc | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      {{- range partial "tags-of.html" . }}
+      <category>{{ . }}</category>
+      {{- end }}
+      <description>{{ .Summary | html }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

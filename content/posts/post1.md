@@ -1,8 +1,10 @@
 ---
 title: "The Economics of Slop: Capitalising at the Speed of AI"
 date: 2026-05-24
+slug: economics-of-slop
+aliases: ["/posts/post1/"]
 author: Debanwita Mahato
-description: "Big corp takeover of independent content generation"
+description: "Big corp takeover of independent content generation: slop not made for you but against you, engineered to hold your eyes open at the lowest possible cost."
 tags:
   - post
 ---

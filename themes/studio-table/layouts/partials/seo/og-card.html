@@ -1,0 +1,30 @@
+{{- /* One 1200x630 Open Graph PNG, built with Hugo image filters from og/base.png, a gray atlas:
+         x<1200, y<630   gingham      x<1200, y>=630  checkerboard
+         x>=1200         swatches: light (top), mid (middle), dark (bottom)
+       The ground is colorized per page family; a cream card (light swatch), a paper sheet behind it,
+       a washi strip (mid swatch) and a rule (dark swatch) sit on it. images.Text wraps at the image
+       width minus 20px whatever its x, so the title is set on its own card-coloured layer whose width
+       is the text column, then laid onto the card.
+       Context: dict ground hue sat tape accent title kicker path. Returns the published image. */ -}}
+{{- $base := resources.Get "og/base.png" }}
+{{- $serif := resources.Get "fonts/Fraunces72pt-Regular.ttf" }}
+{{- $sans := resources.Get "fonts/DMSans-Regular.ttf" }}
+{{- $cream := images.Colorize 36 45 100 }}
+{{- $light := $base.Crop "60x200 TopRight" }}
+{{- $ground := $base.Crop (cond (eq .ground "checker") "1200x630 BottomLeft" "1200x630 TopLeft") | images.Filter (images.Colorize .hue .sat 100) }}
+{{- $sheet := $light.Resize "1020x470" | images.Filter (images.Brightness -6) (images.Colorize 34 26 100) }}
+{{- $tape := $base.Crop "60x200 Right" | images.Filter (images.Colorize (index .tape 0) (index .tape 1) 100) }}
+{{- $tape = $tape.Resize "220x46" }}
+{{- $rule := $base.Crop "60x200 BottomRight" | images.Filter (images.Brightness 16) (images.Colorize .hue 24 100) }}
+{{- $rule = $rule.Resize "880x2" }}
+{{- /* title: 76px for short titles, down to 54px for long ones; ~1.15 line height */}}
+{{- $n := len .title }}
+{{- $size := cond (le $n 34) 76 (cond (le $n 62) 64 54) }}
+{{- $titleLayer := $light.Resize "900x262" | images.Filter $cream (images.Text .title (dict "font" $serif "size" $size "color" "#3A2624" "linespacing" (int (mul $size 0.16)) "x" 0 "y" 0)) }}
+{{- $card := $light.Resize "1020x470" | images.Filter $cream
+    (images.Text (upper .kicker) (dict "font" $sans "size" 24 "color" .accent "x" 70 "y" 52))
+    (images.Overlay $titleLayer 70 100)
+    (images.Overlay $rule 70 384)
+    (images.Text (urls.Parse site.BaseURL).Hostname (dict "font" $sans "size" 26 "color" "#6E5650" "x" 70 "y" 404)) }}
+{{- $og := $ground | images.Filter (images.Overlay $sheet 104 100) (images.Overlay $card 90 84) (images.Overlay $tape 490 62) }}
+{{- return resources.Copy .path $og -}}

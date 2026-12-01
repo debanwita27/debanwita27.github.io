@@ -1,0 +1,5 @@
+{{- /* data-umami-event attributes for a link on /work/. Context: dict "item" name, "url" href, and
+       optionally "kind"; without it, GitHub links count as repo and anything else as external.
+       Returned, not printed: only a returned value keeps its HTMLAttr type inside a tag. */ -}}
+{{- $kind := .kind | default (cond (in (lower .url) "github.com") "repo" "external") }}
+{{- return (printf ` data-umami-event="work-link" data-umami-event-item="%s" data-umami-event-kind="%s"` (.item | htmlEscape) $kind | safeHTMLAttr) -}}

@@ -1,0 +1,6 @@
+{{- /* "<Page title> · <site>"; the home page is "<site> · <author.jobTitle>". */ -}}
+{{- $t := site.Title }}
+{{- if .IsHome }}{{ with site.Params.author.jobTitle }}{{ $t = printf "%s · %s" site.Title . }}{{ end }}
+{{- else if eq .Kind "404" }}{{ $t = printf "Page not found · %s" site.Title }}
+{{- else }}{{ with .Title }}{{ $t = printf "%s · %s" . site.Title }}{{ end }}{{ end }}
+{{- return $t -}}

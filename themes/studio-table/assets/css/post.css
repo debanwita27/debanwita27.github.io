@@ -26,6 +26,18 @@
 .back svg{width:40px;height:18px;scale:-1 1;transition:translate .3s var(--ease)}
 .back:hover svg{translate:-5px 0}
 
+/* "more from the desk": a small ruled slip after the body. Rules sit every --rl, the line height,
+   so wrapped titles stay on them; the heading takes the first line. */
+.desk-more{--rl:30px;clear:both;max-width:440px;margin:40px 0 0;padding:12px 20px 14px;rotate:-.6deg;
+  background-color:var(--paper-2);background-image:var(--grain-p),repeating-linear-gradient(transparent 0 calc(var(--rl) - 1px), var(--rule) 0 var(--rl));
+  background-position:0 0,0 12px;box-shadow:inset 0 0 0 1px var(--paper-edge), 0 1px 1px rgba(var(--shadow),.08), 0 14px 20px -14px rgba(var(--shadow),.5)}
+.desk-more-h{font-family:var(--f-body);font-weight:500;font-size:var(--fs-meta);letter-spacing:var(--tr-meta);text-transform:uppercase;line-height:var(--rl);color:var(--post-ink)}
+.desk-more ul{list-style:none;margin:0;padding:0}
+.desk-more li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:14px;line-height:var(--rl)}
+.desk-more a{font-family:var(--f-display);font-weight:var(--fw-title);font-size:var(--fs-small);color:var(--p-ink);text-decoration-color:var(--post-ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.desk-more a:hover{color:var(--post-ink)}
+.desk-more .mono{font-size:var(--fs-label);letter-spacing:var(--tr-label);color:var(--p-soft)}
+
 /* ============================ tangents ============================
    Markup order is highlight -> marker -> (end of paragraph) -> <aside>. Without JS, or below
    the wide breakpoint, the aside reads inline under its paragraph. post.js adds .tn-on to the

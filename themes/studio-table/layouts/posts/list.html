@@ -24,7 +24,7 @@
     {{- /* Hidden until js/index.js wires it up. Two pinked fabric swatches cut from the post and log grounds. */}}
     <div class="ix-swatches" role="group" aria-label="Show posts or logs" hidden>
       {{- range slice (dict "k" "posts" "n" (len $posts)) (dict "k" "logs" "n" (len $logs)) }}
-      <button class="ix-swatch" type="button" data-show="{{ .k }}" aria-pressed="{{ eq .k "posts" }}" aria-controls="ix-{{ .k }}">
+      <button class="ix-swatch" type="button" data-show="{{ .k }}" data-umami-event="switch" data-umami-event-to="{{ .k }}" aria-pressed="{{ eq .k "posts" }}" aria-controls="ix-{{ .k }}">
         <span class="cw" aria-hidden="true"><span class="cloth"></span></span>
         <svg class="pin" viewBox="0 0 18 26" aria-hidden="true"><path class="pin-stem" d="M9 11 9.4 25"/><circle class="pin-head" cx="9" cy="7.5" r="6"/><circle class="pin-shine" cx="7" cy="5.6" r="1.5"/></svg>
         <span class="lbl">{{ .k }}<span class="n">{{ .n }}</span></span>
@@ -40,10 +40,10 @@
       <h2 class="ix-sec-h" id="ix-posts-h">Posts</h2>
       {{- if gt (len $counts) 0 }}
       <div class="ix-tabs" role="group" aria-label="Filter posts by tag" aria-controls="ix-posts" hidden>
-        <button class="ix-tab" type="button" data-tag="" aria-pressed="true">all<span class="n">{{ len $posts }}</span></button>
+        <button class="ix-tab" type="button" data-tag="" aria-pressed="true" data-umami-event="filter" data-umami-event-tag="all">all<span class="n">{{ len $posts }}</span></button>
         {{- range $t, $n := $counts }}
         {{- $d := index site.Data.tags $t | default (index site.Data.tags "_default") }}
-        <button class="ix-tab" type="button" data-tag="{{ $t }}" aria-pressed="false" style="{{ printf "--chip-l:%s;--chip-d:%s" $d.chip.light $d.chip.dark | safeCSS }}">{{ $t }}<span class="n">{{ $n }}</span></button>
+        <button class="ix-tab" type="button" data-tag="{{ $t }}" aria-pressed="false" data-umami-event="filter" data-umami-event-tag="{{ $t }}" style="{{ printf "--chip-l:%s;--chip-d:%s" $d.chip.light $d.chip.dark | safeCSS }}">{{ $t }}<span class="n">{{ $n }}</span></button>
         {{- end }}
       </div>
       {{- end }}

@@ -1,0 +1,53 @@
+{{- /* Structured data, one @graph per page:
+         home         WebSite + Person          /work/        Person
+         posts, logs  BlogPosting + BreadcrumbList (Home › Blog › title)
+         case studies BreadcrumbList (Home › Work › title) */ -}}
+{{- $home := site.Home.Permalink }}
+{{- $a := site.Params.author }}
+{{- $dt := "2006-01-02T15:04:05Z07:00" }}
+{{- $who := dict "@type" "Person" "@id" (printf "%s#person" $home) "name" $a.name "url" $home }}
+{{- $graph := slice }}
+
+{{- if or .IsHome (and (eq .Section "work") .IsSection) }}
+  {{- $same := slice }}
+  {{- range site.Params.socialIcons }}{{ if in (slice "github" "linkedin") .name }}{{ $same = $same | append .url }}{{ end }}{{ end }}
+  {{- $person := $who }}
+  {{- with $a.jobTitle }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end }}
+  {{- with $same }}{{ $person = merge $person (dict "sameAs" .) }}{{ end }}
+  {{- with $a.employer }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" . "url" $a.employerURL)) }}{{ end }}
+  {{- $graph = $graph | append $person }}
+{{- end }}
+
+{{- if .IsHome }}
+  {{- $graph = $graph | append (dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" site.Title "description" site.Params.description "inLanguage" site.Language.Lang "author" (dict "@id" (index $who "@id"))) }}
+{{- end }}
+
+{{- if and .IsPage (in (slice "posts" "logs" "work") .Section) }}
+  {{- $mid := dict "name" "Blog" "url" ("posts/" | absURL) }}
+  {{- if eq .Section "work" }}{{ $mid = dict "name" "Work" "url" ("work/" | absURL) }}{{ end }}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $home)
+      (dict "@type" "ListItem" "position" 2 "name" $mid.name "item" $mid.url)
+      (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink))) }}
+{{- end }}
+
+{{- if and .IsPage (in (slice "posts" "logs") .Section) }}
+  {{- $img := partial "seo/og-image.html" . }}
+  {{- $post := dict
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" (partial "seo/description.html" .)
+      "author" $who
+      "image" (dict "@type" "ImageObject" "url" $img.url "width" $img.width "height" $img.height)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "url" .Permalink
+      "inLanguage" site.Language.Lang }}
+  {{- if not .Date.IsZero }}{{ $post = merge $post (dict "datePublished" (.Date.Format $dt)) }}{{ end }}
+  {{- if not .Lastmod.IsZero }}{{ $post = merge $post (dict "dateModified" (.Lastmod.Format $dt)) }}{{ end }}
+  {{- with partial "tags-of.html" . }}{{ $post = merge $post (dict "keywords" .) }}{{ end }}
+  {{- $graph = $graph | append $post }}
+{{- end }}
+
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

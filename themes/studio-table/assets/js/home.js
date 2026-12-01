@@ -35,6 +35,15 @@
     io.observe(panel);
   }
 
+  // easter-egg analytics: at most one event per egg every 3s, however fast the clicks come
+  const eggAt = {};
+  const egg = which => {
+    const now = Date.now();
+    if (now - (eggAt[which] || 0) < 3000) return;
+    eggAt[which] = now;
+    window.track?.('easter-egg', {which});
+  };
+
   /* Shelf plant easter egg: a click swaps to the next of the eight plants, looping. One swap
      runs at a time; clicks during a swap queue at most one more, so bursts never stack. */
   const plants = [...document.querySelectorAll('.sh-plants .sh-pl')];
@@ -61,7 +70,7 @@
         if (queued){ queued = false; swap(); }
       });
     };
-    plants[0].parentElement.addEventListener('click', () => { if (busy) queued = true; else swap(); });
+    plants[0].parentElement.addEventListener('click', () => { egg('plant'); if (busy) queued = true; else swap(); });
   }
 
   /* Shelf cat easter egg: a click wakes the napping cat grumpy (shake, anger mark in place of the
@@ -76,6 +85,7 @@
     let timer = 0, since = 0, taps = 0;
     const sleep = () => { lie.classList.remove('is-grumpy', 'is-furious'); taps = 0; };
     cat.addEventListener('click', () => {
+      egg('cat');
       const now = performance.now();
       if (lie.classList.contains('is-grumpy')){
         if (now - since < SHAKE) return;

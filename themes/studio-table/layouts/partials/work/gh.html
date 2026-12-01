@@ -2,5 +2,5 @@
        placeholder: true has no real link yet, so it shows the words and a "placeholder" mark. */ -}}
 {{- $t := .link_text | default "github ↗" }}
 {{- if or .placeholder (not .link) }}<span class="gh-ph">{{ $t }} <span class="cf">placeholder</span></span>
-{{- else }}<a class="gh" href="{{ .link }}">{{ $t }}{{ if not .link_text }}<span class="sr-only"> ({{ .name }})</span>{{ end }}</a>{{ end }}
+{{- else }}<a class="gh" href="{{ .link }}"{{ partial "telemetry/work-link.html" (dict "item" .name "url" .link) }}>{{ $t }}{{ if not .link_text }}<span class="sr-only"> ({{ .name }})</span>{{ end }}</a>{{ end }}
 {{- /**/ -}}

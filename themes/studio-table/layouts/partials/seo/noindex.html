@@ -1,0 +1,4 @@
+{{- /* Pages kept out of search, the sitemap, feeds and "more from the desk": drafts (built with -D),
+       samples, anything with `noindex: true`, the 404 page and the /logs/ redirect stub. */ -}}
+{{- $no := or .Draft (eq .Params.sample true) (eq .Params.noindex true) (eq .Kind "404") (and (eq .Section "logs") (not .IsPage)) }}
+{{- return $no -}}

@@ -1,12 +1,7 @@
 {{- $kind := partial "page-kind.html" . }}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-<link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:title" content="{{ .Title | default site.Title }}">
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+{{ partial "seo/meta.html" . }}
 <script>
   /* Runs before first paint so the page never shows the wrong theme. */
   (function(){
@@ -30,6 +25,5 @@
 {{- $res := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") (resources.Get (printf "css/switch-%s.css" $switcher)) (resources.Get (printf "css/%s.css" $page)) }}
 {{- $css := $res | resources.Concat (printf "css/%s.css" $kind) | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{- with .OutputFormats.Get "rss" }}
-<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
-{{- end }}
+{{ partial "seo/jsonld.html" . }}
+{{ partial "telemetry.html" . }}
